@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Монгол тэмдэглэлтэй шатрын төгсгөлийн байрлалуудыг самбар дээр нүүдэл бүрээр нь үзээрэй.">
+<title>Шатрын танхим · Chess Study</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./study.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header class="mast"><div class="wrap mast-inner">
+  <a class="brand" href="#study"><span class="logomark" aria-hidden="true">♞</span>Шатрын танхим</a>
+  <nav aria-label="Үндсэн цэс"><a href="#study" id="goStudy">Судлах</a><a href="#videos" id="goVideos">Видео сан</a></nav>
+</div></header>
+<main>
+<section id="study-page" class="wrap">
+  <div class="page-heading"><h1>Шатрын төгсгөл</h1><p>«150 хамгийн чухал төгсгөл» цуврал</p></div>
+  <div class="studio">
+    <aside class="library card" aria-label="Бүлгийн жагсаалт">
+      <button type="button" id="toggleChapters" aria-expanded="false" aria-controls="chapterPicker">
+        <span>Бүлэг сонгох</span><span class="chevron" aria-hidden="true"></span>
+      </button>
+      <div id="chapterPicker" class="chapter-picker">
+        <div class="pad library-heading">
+          <div class="heading-line"><h2>Бүлгүүд</h2><span id="searchCount" class="muted search-count"></span></div>
+          <label class="visually-hidden" for="chapterSearch">Байрлал, нэрээр хайх</label>
+          <input id="chapterSearch" type="search" placeholder="Байрлал, нэрээр хайх">
+        </div>
+        <div id="chapterList" class="chapter-list"></div>
+      </div>
+    </aside>
+    <section class="board-panel" aria-labelledby="chapterTitle">
+      <div class="board-top"><div class="board-heading"><h2 id="chapterTitle" tabindex="-1">Уншиж байна...</h2><p id="chapterType"></p>
+      <p id="annotator" hidden></p></div>
+      <button type="button" id="flip" class="text-btn" title="Самбарын харцыг солих" aria-pressed="false">Эргүүлэх</button></div>
+      <div class="board-shell"><div class="board" id="board" role="group" aria-label="Шатрын самбар"></div><svg id="arrows" viewBox="0 0 800 800" aria-hidden="true"></svg></div>
+      <div class="board-meta"><span id="turn"></span><span id="moveProgress"></span></div>
+      <div class="move-controls" aria-label="Нүүдлийн удирдлага">
+        <button id="first" title="Эхний байрлал (Home)">Эхлэл</button><button id="prev" title="Өмнөх нүүдэл (Left Arrow)">Өмнөх</button>
+        <button id="next" class="primary" title="Дараах нүүдэл (Right Arrow)">Дараах</button><button id="last" title="Шугамын төгсгөл (End)">Төгсгөл</button>
+      </div>
+    </section>
+    <section class="review card" aria-label="Нүүдлийн тэмдэглэл ба нүүдлийн жагсаалт">
+      <div class="pad explanation">
+        <div class="heading-line"><h2>Тэмдэглэл</h2><span id="noteType" class="note-type"></span></div>
+        <div class="note-content" aria-live="polite">
+          <h3 id="moveTitle">Эхний байрлал</h3>
+          <p id="note"></p>
+        </div>
+        <div class="note-skip" role="group" aria-label="Энэ шугамын тэмдэглэлүүд">
+          <button id="prevNote" type="button" class="text-btn note-btn">Өмнөх тэмдэглэл</button>
+          <button id="nextNote" type="button" class="text-btn note-btn">Дараах тэмдэглэл</button>
+        </div>
+      </div>
+      <div id="branchBlock" class="pad branches" hidden><h3>Үргэлжлэх хувилбарууд</h3><div id="branches"></div></div>
+      <div class="moves-section pad">
+        <div class="moves-head"><h3>Нүүдлүүд</h3><button type="button" id="mainline" class="text-btn" hidden>Үндсэн шугам</button></div>
+        <div id="moves" class="moves"></div>
+        <p id="noteLegend" class="note-legend" hidden><span class="comment-dot" aria-hidden="true"></span> Эх файлд бичвэртэй нүүдэл</p>
+      </div>
+    </section>
+  </div>
+  <p class="source-line">Эх сурвалж: «150 хамгийн чухал төгсгөл» PGN файл. Бичвэр, нүүдлийн тэмдэглэгээ, хувилбаруудыг эх файлаас авсан.</p>
+</section>
+<section id="video-page" class="wrap" hidden>
+  <div class="page-heading"><h1>Видео сан</h1><p>Жишээ каталог · Видео болон төлбөр хараахан идэвхжээгүй.</p></div>
+  <div class="video-grid">
+    <article class="card lesson pad"><p class="lesson-type">Гараа</p><h2>Гарааны үндэс</h2><p>Төвөө эзлэх, боднуудаа хөгжүүлэх, ноёноо хамгаалах.</p><span class="muted">Тун удахгүй</span></article>
+    <article class="card lesson pad"><p class="lesson-type">Дунд тоглолт</p><h2>Байрлалаас төлөвлөгөө гаргах</h2><p>Хүүний бүтэц, сул буудал, идэвхтэй боднууд.</p><span class="muted">Тун удахгүй</span></article>
+    <article class="card lesson pad"><p class="lesson-type">Төгсгөл</p><h2>Ноён, хүүний төгсгөл</h2><p>Түлхүүр буудал, зай авах, ээлж шилжүүлэх.</p><a class="text-btn" href="#study">Байрлалуудыг судлах</a></article>
+  </div>
+</section>
+</main>
+<footer><div class="wrap footer-inner"><span>Шатрын танхим</span><span>Сургалтын хувилбар</span></div></footer>
+</body>
+</html>
