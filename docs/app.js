@@ -8,7 +8,7 @@ const colors={G:'#386b39',R:'#bc414d',Y:'#e5ae3d',B:'#3d6eb1'};
 function piece(p){
  const kind=p.toUpperCase(), side=p===kind?'w':'b';
  const img=document.createElement('img');
- img.src='./pieces/'+side+kind+'.svg';
+ img.src='./pieces/'+side+kind+'.svg?v=2';
  img.alt='';img.draggable=false;
  return img;
 }
