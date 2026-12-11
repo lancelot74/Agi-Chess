@@ -2,20 +2,15 @@
 const $=id=>document.getElementById(id), C=window.STUDY.chapters;
 const F='abcdefgh', ranks='12345678', square=(x,y)=>F[x]+(8-y);
 let ci=0, ni=0, flipped=false, selected='', preferred=new Map();
-const glyph={
-P:'<circle cx="24" cy="15" r="7"/><path d="M20 22h8c0 8 3 11 7 14l1 5H12l1-5c4-3 7-6 7-14Z"/>',
-N:'<path d="M11 39c2-10 7-14 14-18l-6 1-5 5-6-1 4-9 6-4 2-6 6 4c8 2 13 10 13 20l-1 8H11Z"/><circle cx="19" cy="17" r="1.8" fill="var(--stroke)" stroke="none"/>',
-B:'<path d="M24 7c-2 0-3 2-3 4-5 3-9 8-9 12 0 4 3 7 8 8-2 4-5 6-8 7l-1 3h26l-1-3c-3-1-6-3-8-7 5-1 8-4 8-8 0-4-4-9-9-12 0-2-1-4-3-4Z"/><path d="m24 14-4 9" fill="none"/>',
-R:'<path d="M11 9h6v6h4V9h6v6h4V9h6v11l-5 5 2 11 4 2v4H10v-4l4-2 2-11-5-5Z"/><path d="M16 25h16M14 36h20" fill="none"/>',
-Q:'<path d="m10 17 9 8 5-12 5 12 9-8-4 18 3 6H11l3-6Z"/><circle cx="8" cy="13" r="3"/><circle cx="24" cy="9" r="3"/><circle cx="40" cy="13" r="3"/><path d="M14 35h20" fill="none"/>',
-K:'<path d="M24 19c-7-8-17-2-16 5 1 4 4 7 7 10l-2 7h22l-2-7c3-3 6-6 7-10 1-7-9-13-16-5Z"/><path d="M24 7v22M19 12h10M15 34h18" fill="none"/>'
-};
 const pieceName={P:'хүү',N:'морь',B:'тэмээ',R:'тэрэг',Q:'бэрс',K:'ноён'};
 const nags={1:'!',2:'?',3:'!!',4:'??',5:'!?',6:'?!',10:'=',11:'=',14:'⩲',15:'⩱',16:'±',17:'∓',18:'＋−',19:'−＋'};
 const colors={G:'#386b39',R:'#bc414d',Y:'#e5ae3d',B:'#3d6eb1'};
 function piece(p){
- const isWhite=p===p.toUpperCase(), fill=isWhite?'#fffef3':'#232b26',stroke=isWhite?'#26332a':'#f2f3e5';
- return '<svg viewBox="0 0 48 48" aria-hidden="true" style="--stroke:'+stroke+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">'+glyph[p.toUpperCase()]+'</svg>';
+ const kind=p.toUpperCase(), side=p===kind?'w':'b';
+ const img=document.createElement('img');
+ img.src='./pieces/'+side+kind+'.svg';
+ img.alt='';img.draggable=false;
+ return img;
 }
 function state(){const c=C[ci];return [c,c.nodes[ni]]}
 function expand(f){return f.replaceAll('/','').replace(/[1-8]/g,s=>'.'.repeat(Number(s)))}
@@ -73,7 +68,7 @@ function drawBoard(n){
   btn.type='button';btn.dataset.sq=q;btn.tabIndex=(focused?q===focused:row===7&&col===0)?0:-1;
   btn.className='sq'+((x+y)%2?' dark':'')+(curr&&(q===curr.slice(0,2)||q===curr.slice(2,4))?' last':'')+(selected===q?' selected':'')+(selected&&available.some(u=>u.slice(0,2)===selected&&u.slice(2,4)===q)?' goal':'');
   setAttr(btn,'aria-label',q+(p==='.'?'':', '+(p===p.toUpperCase()?'цагаан ':'хар ')+pieceName[p.toUpperCase()]));
-  if(p!=='.')btn.innerHTML=piece(p);
+  if(p!=='.')btn.append(piece(p));
   if(col===0){let s=document.createElement('span');s.className='coord rank';s.textContent=q[1];btn.append(s)}
   if(row===7){let s=document.createElement('span');s.className='coord file';s.textContent=q[0];btn.append(s)}
   f.append(btn);
@@ -100,12 +95,12 @@ function renderNote(c,n,line){
  const original=Boolean(n.n);
  $('noteType').textContent=original?'Эх файлаас':'';
  $('note').parentElement.dataset.original=String(original);
- const fallback=ni===0
+ const rootNote=ni===0
    ? (n.c.length?'Эхний байрлалд бичгэн тэмдэглэл байхгүй.':'Эх файлд зөвхөн байрлалын зураглал байна.')
-   : n.u==='0000'
-     ? 'Эх файлд энэ алхмыг нүүдэл алгассан гэж тэмдэглэсэн.'
-     : 'Энэ нүүдэлд эх файлаас бичгэн тэмдэглэл байхгүй.';
- $('note').textContent=original?n.n:fallback;
+   : '';
+ const note=$('note');
+ note.textContent=original?n.n:rootNote;
+ note.hidden=!note.textContent;
  $('prevNote').disabled=adjacentNote(c,line,-1)==null;
  $('nextNote').disabled=adjacentNote(c,line,1)==null;
 }

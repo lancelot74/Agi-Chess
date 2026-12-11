@@ -16,3 +16,7 @@ python build_study.py study.pgn docs/study.js
 ```
 
 Deploy `docs/` as static files. No server, environment variables, analytics, or accounts are required.
+
+## Piece artwork
+
+The 12 board images in `docs/pieces/` are unmodified artwork by Colin M. L. Burnett from the [Wikimedia Commons standard transparent chess set](https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces/Standard_transparent), shared under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). In the source filenames, `l` denotes a white piece and `d` a black piece. The supplied printout served only as a visual reference and is not included in this repository.
